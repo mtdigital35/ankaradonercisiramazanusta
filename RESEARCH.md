@@ -13,3 +13,10 @@ PayTR iFrame API belgesinde ödeme token'ının sunucu tarafından `https://www.
 Supabase'in resmi rehberi `auth.uid()` ile satır sahipliğinin doğrulanmasını ve RLS'yi her exposed tabloda açmayı öneriyor: [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security). Secret anahtarlar Edge Function secrets olarak tutulur. Browser'da yalnızca public/publishable key kullanılır; secret/service-role key RLS'yi aştığı için client'e gönderilmez: [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets).
 
 GitHub Pages özel Actions workflow'u ile `configure-pages`, `upload-pages-artifact` ve `deploy-pages` kullanılarak statik dosyaları yayınlayabilir: [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+
+## GitHub Pages dağıtım hatası (5 Aralık 2026)
+
+Son `deploy-pages` çalıştırmasında artifact başarıyla yüklendi ve action doğru artifact'ı bulup Pages dağıtımını oluşturdu; ardından Pages deployment API `deployment_failed` döndürdü. Bu, önceki artifact keşif hatasından ayrı olarak, GitHub Pages yayın adımındaki başarısızlıktır. İlgili run: [GitHub Actions run 47564704250](https://github.com/mtdigital35/ankaradonercisiramazanusta/actions/runs/47564704250); deployment durumu: [GitHub Pages deployment API](https://api.github.com/repos/mtdigital35/ankaradonercisiramazanusta/pages/deployments/0cb5dfe32b320dad30a6b48cf1a6f6898ccba1b2).
+
+5 Aralık tarihli GitHub Status sayfası üst bölümde sistemleri çalışır gösterdi ve o güne ait yeni incident listelemedi; status JSON ise genel durumu `Partially Degraded Service` olarak raporluyor ve son güncellemesi 4 Aralık 2026. Bu nedenle deployment hatasının servis taraflı geçici bir sorun olup olmadığı doğrulanmış değil. Aynı genel hata mesajıyla ilgili deploy-pages issue'sunda başka kullanıcıların tekrar denemeden sonra başarılı olduklarını bildiren kayıtlar var; bu, bu projedeki hatanın nedenini tek başına kanıtlamaz: [GitHub Status](https://www.githubstatus.com/), [actions/deploy-pages issue #418](https://github.com/actions/deploy-pages/issues/418).
