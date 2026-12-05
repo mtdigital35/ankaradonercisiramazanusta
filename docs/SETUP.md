@@ -10,19 +10,20 @@
 - `config.js`, canlı Supabase URL'si ve public `sb_publishable_...` key ile ayarlandı. Bu key'in public olması normaldir. Service-role/secret key GitHub'a konmadı.
 - GitHub Actions Pages kaynağı açık; `main` push'ları otomatik yayımlar.
 
-## 1. Müşteri hesapları için son Auth ayarları
+## 1. Müşteri hesapları için Auth ayarları
 
-Supabase Dashboard → bu proje → **Authentication → URL Configuration** bölümünde:
+Supabase Dashboard → bu proje → **Authentication → URL Configuration** bölümünde şu ayarlar tamamlandı:
 
-1. **Site URL** olarak `https://mtdigital35.github.io/ankaradonercisiramazanusta/` girin.
-2. **Redirect URLs** listesine aynı tam URL'yi ekleyin (sondaki `/` dâhil).
-3. Auth e-posta doğrulaması açık kalacaksa, müşteri e-postalarının güvenilir biçimde teslimi için bir SMTP sağlayıcısı bağlayın ve doğrulama bağlantısını test edin. Bu projede harici SMTP sağlayıcısı henüz kurulmamıştır.
+- **Site URL:** `https://mtdigital35.github.io/ankaradonercisiramazanusta/`
+- **Redirect URLs** allow-list: aynı tam URL, sonundaki `/` dâhil.
 
-Uygulamanın hesap formu Supabase Auth e-posta/şifre kaydını kullanır. Auth URL ve e-posta ayarları tamamlanmadan gerçek müşteri kaydı ve e-posta dönüşünü üretim koşulunda test etmeyin.
+Kalan işlem, Auth e-posta doğrulaması açık kalacak şekilde müşteri e-postalarının güvenilir teslimi için bir SMTP sağlayıcısı bağlamak ve doğrulama bağlantısını test etmektir. Bu projede harici SMTP sağlayıcısı henüz kurulmamıştır.
+
+Uygulamanın hesap formu Supabase Auth e-posta/şifre kaydını kullanır. SMTP ve doğrulama e-postası tamamlanmadan gerçek müşteri kaydı ile e-posta dönüşünü üretim koşulunda test etmeyin.
 
 ## 2. İlk yönetici hesabı
 
-1. Auth URL ve e-posta teslimi hazır olduktan sonra dükkan sahibi canlı site üzerinden kendi kişisel e-posta adresiyle normal hesap oluşturur ve doğrulama e-postasını tamamlar.
+1. SMTP ve e-posta teslimi hazır olduktan sonra dükkan sahibi canlı site üzerinden kendi kişisel e-posta adresiyle normal hesap oluşturur ve doğrulama e-postasını tamamlar.
 2. Supabase Dashboard → **SQL Editor** içinde `docs/admin-promote.sql` dosyasındaki sorguyu çalıştırıp yalnızca `DUKKAN_SAHIBI_EPOSTASI@ORNEK.COM` bölümünü gerçek hesap e-postasıyla değiştirin.
 3. Siteye aynı hesapla tekrar giriş yapınca yönetici paneli açılır. Ortak admin şifresi yoktur; rol yalnızca güvenilir SQL işlemiyle verilir.
 4. Yeni siparişler, yönetici paneli açıkken Supabase Realtime ile panel içi uyarı verir. Bu sürümde tarayıcı kapalıyken SMS, e-posta veya push sipariş bildirimi gönderilmez.

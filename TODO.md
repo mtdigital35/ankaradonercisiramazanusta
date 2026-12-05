@@ -6,7 +6,7 @@
 - [x] PayTR henüz etkin değilken online kart tahsilatı yapıldığı izlenimi verme; ödeme yöntemi durumunu açıkça göster ve ödeme entegrasyonunu sunucu tarafında tamamlanacak şekilde hazır bırak.
 
 ## 2. Müşteri hesapları ve sipariş geçmişi
-- [ ] Müşteri hesap oluşturabilsin ve giriş yapabilsin. Frontend ve Supabase Auth bağlantısı hazır; son canlı test için Supabase Dashboard'da Site URL/redirect allow-list ve müşteri e-posta gönderimi için SMTP yapılandırılmalı.
+- [ ] Müşteri hesap oluşturabilsin ve giriş yapabilsin. Frontend ve Supabase Auth bağlantısı hazır; Supabase Dashboard'da Site URL ve redirect allow-list yapılandırıldı. Canlı kayıt/doğrulama testi için müşteri e-postalarının teslimi üzere SMTP kurulmalı.
 - [ ] Müşteri kendi geçmiş siparişlerini ve her siparişin güncel durumunu görüntüleyebilsin; başka müşterilerin siparişlerine erişemesin. UI ve RLS hazır; Auth ayarları sonrası uçtan uca müşteri hesabıyla doğrulanmalı.
 - [x] Sipariş oluşturma güvenli sunucu fonksiyonundan geçsin; toplam tutar veritabanındaki aktif ürün/gramaj fiyatlarından hesaplansın.
 
