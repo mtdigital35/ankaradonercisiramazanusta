@@ -1,29 +1,31 @@
 # Ankara Dönercisi Ramazan Usta — Menü ve sipariş
 
-Mobil uyumlu Türkçe menü, gramaj/fiyat seçimi, sepet, müşteri hesabı ve sipariş geçmişi ile yönetici sipariş paneli. Önyüz statik HTML/CSS/JavaScript olarak GitHub Pages'e dağıtılır; kimlik doğrulama ve sipariş verisi Supabase Auth/Postgres/Edge Functions'tadır.
+Canlı site: **[ankaradonercisiramazanusta](https://mtdigital35.github.io/ankaradonercisiramazanusta/)**. Kaynak depo: [mtdigital35/ankaradonercisiramazanusta](https://github.com/mtdigital35/ankaradonercisiramazanusta).
 
-## Yayındaki özellikler
+## Kurulu durum
 
-Kaynak QR menüden Tavuk Döner ve Et Döner ürünleri, açıklama, fotoğraf ve gramaj etiketleri işlendi. Karttan ödeme PayTR kurulana kadar kapalı; mevcut seçenekler kapıda nakit ve POS. Admin açık panelde yeni siparişleri Supabase Realtime üzerinden alır. Müşteri sipariş geçmişini aynı hesabında görür. Supabase bağlantı değerleri henüz eklenmediği sürece site tasarım/menü önizlemesi modundadır ve gerçek sipariş/hesap işlemi yapmaz.
+- GitHub Pages, `main` dalına gelen push'larla `.github/workflows/pages.yml` üzerinden otomatik yayımlanır.
+- Supabase projesi oluşturuldu; URL ve yalnızca public `sb_publishable_...` key `config.js` içinde yer alır. Secret/service-role anahtarı yoktur.
+- Veritabanında menü, profiller, siparişler ve sipariş kalemleri tabloları, RLS politikaları, yönetici RPC'si, Realtime yayını ve QR menü seed verisi kuruldu.
+- `create-order` Edge Function yayımlandı ve JWT doğrulaması açık. Menü public key ile okunuyor; fonksiyon geçerli kullanıcı oturumu olmadan sipariş kabul etmiyor.
+- PayTR özellikle sona bırakıldı. Şimdilik ödeme kapıda nakit veya POS; online kartla ödeme kapalı.
 
-Bazı döner gramajlarının fiyatı kaynaktan tek tek doğrulanamadı. Yalnızca doğrulanmış seçenekler satışa açık; kalan gramajlar admin gerçek fiyatı ekleyene kadar kapalıdır. Tavuk, et ve içecek ürünleri kaynak menüden işlendi. Detay ve ürün listesinin kaynağı: [`RESEARCH.md`](./RESEARCH.md).
+## Tamamlanması gereken işletme ayarları
 
-## Kurulum dokümanları
+1. Supabase Auth URL Configuration'da Site URL ve redirect adresini canlı Pages adresi yapın. Üretimde müşteri e-postaları için kendi SMTP sağlayıcınızı Supabase Auth'a bağlayıp doğrulama e-postasını test edin.
+2. Dükkan sahibi canlı sitede normal hesap açıp e-posta doğrulamasını tamamladıktan sonra `docs/admin-promote.sql` sorgusuyla kendi e-postasını yönetici yapmalıdır. Ortak admin şifresi yoktur.
+3. Fiyatı QR menüden doğrulanamayan gramajlar bilinçli olarak satış dışıdır. Canlı sipariş almadan önce işletme sahibi tüm ürün ve fiyatları doğrulasın.
+4. PayTR hesabı ve merchant bilgileri hazır olunca `docs/PAYTR.md` yönergelerini izleyin.
 
-- Supabase kurulumu, ilk admin hesabı, sipariş ve GitHub Pages: [`docs/SETUP.md`](./docs/SETUP.md)
-- PayTR token/callback güvenliği ve dosyalarda nereye ekleneceği: [`docs/PAYTR.md`](./docs/PAYTR.md)
+Yeni siparişler, yönetici paneli açıkken Realtime ile panel içi bildirim verir. Bu sürümde SMS/e-posta/push sipariş bildirimi yapılandırılmamıştır.
+
+## Belgeler
+
+- Supabase, Auth, ilk admin, sipariş ve canlı Pages kurulum adımları: [`docs/SETUP.md`](./docs/SETUP.md)
+- PayTR sunucu tarafı token/callback planı: [`docs/PAYTR.md`](./docs/PAYTR.md)
 - İlk admin rolü SQL'i: [`docs/admin-promote.sql`](./docs/admin-promote.sql)
-- Veritabanı migration: [`supabase/migrations/001_initial_schema.sql`](./supabase/migrations/001_initial_schema.sql)
-- Supabase order Edge Function: [`supabase/functions/create-order/index.ts`](./supabase/functions/create-order/index.ts)
+- Başlangıç şema migration'ı: [`supabase/migrations/001_initial_schema.sql`](./supabase/migrations/001_initial_schema.sql)
+- SECURITY DEFINER yetki düzeltmesi: [`supabase/migrations/002_security_definer_acl.sql`](./supabase/migrations/002_security_definer_acl.sql)
+- Sipariş Edge Function: [`supabase/functions/create-order/index.ts`](./supabase/functions/create-order/index.ts)
 
-## Çalıştırma ve dağıtım
-
-Önizleme için proje kökünde `python3 -m http.server 3000`; ardından `http://localhost:3000` adresini açın. Supabase hazırlığını tamamlamak için [`docs/SETUP.md`](./docs/SETUP.md) adımlarını izleyin. `config.js` içinde yalnızca Project URL + public/anon key bulunmalıdır. `.github/workflows/pages.yml` `main`e push olduğunda statik siteyi yayınlar; repo Settings → Pages altında **GitHub Actions** seçilmelidir.
-
-PayTR secret'larını veya Supabase service-role key'i commit etmeyin; public repo açıldığında kod herkesçe görülebilir.
-
-## Kullanılan teknik kaynaklar
-
-- [PayTR iFrame API Step 1](https://dev.paytr.com/en/iframe-api/iframe-api-1-adim) · [PayTR iFrame API Step 2](https://dev.paytr.com/en/iframe-api/iframe-api-2-adim)
-- [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Supabase Edge Function secrets](https://supabase.com/docs/guides/functions/secrets)
-- [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+**Güvenlik:** `config.js` içindeki Supabase publishable key tarayıcıya açık olması için tasarlanmıştır; erişim sınırını RLS sağlar. Supabase `service_role` ve PayTR merchant secrets hiçbir zaman repoya, HTML'e veya istemci koduna konmamalıdır.

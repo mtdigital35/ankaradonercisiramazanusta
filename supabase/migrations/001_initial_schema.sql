@@ -70,11 +70,12 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
 for each row execute procedure public.handle_new_user();
+revoke all on function public.handle_new_user() from public,anon,authenticated;
 
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = public
 as $$ select exists(select 1 from public.profiles where id = (select auth.uid()) and role='admin') $$;
-revoke all on function public.is_admin() from public;
+revoke all on function public.is_admin() from public,anon,authenticated;
 grant execute on function public.is_admin() to authenticated;
 
 alter table public.profiles enable row level security;
@@ -110,7 +111,7 @@ as $$ begin
   update public.orders set status=p_status,updated_at=now() where id=p_order_id;
   if not found then raise exception 'order_not_found'; end if;
 end $$;
-revoke all on function public.admin_update_order_status(uuid,text) from public;
+revoke all on function public.admin_update_order_status(uuid,text) from public,anon,authenticated;
 grant execute on function public.admin_update_order_status(uuid,text) to authenticated;
 
 -- Enable admin's real-time order notifications. New orders are broadcast to admin sessions only by RLS.
