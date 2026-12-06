@@ -17,7 +17,14 @@ Supabase Dashboard → bu proje → **Authentication → URL Configuration** bö
 - **Site URL:** `https://mtdigital35.github.io/ankaradonercisiramazanusta/`
 - **Redirect URLs** allow-list: aynı tam URL, sonundaki `/` dâhil.
 
-Kalan işlem, Auth e-posta doğrulaması açık kalacak şekilde müşteri e-postalarının güvenilir teslimi için bir SMTP sağlayıcısı bağlamak ve doğrulama bağlantısını test etmektir. Bu projede harici SMTP sağlayıcısı henüz kurulmamıştır.
+Kalan işlem, Auth e-posta doğrulaması açık kalacak şekilde bir özel SMTP sağlayıcısı bağlayıp doğrulama bağlantısını test etmektir. Bu projede harici SMTP sağlayıcısı henüz kurulmamıştır.
+
+1. Bir e-posta sağlayıcısı seçip gönderen adresini/doğrulanmış alan adını hazırlayın. Resend, Brevo, AWS SES, Postmark veya SendGrid gibi SMTP destekleyen sağlayıcılar kullanılabilir.
+2. Sağlayıcının verdiği SMTP host, port, kullanıcı adı, parola ve gönderen adresi/adını alın. Alan adı için sağlayıcının önerdiği SPF/DKIM kayıtlarını da tamamlayın.
+3. Supabase Dashboard → **Authentication → Emails → SMTP Settings** bölümünde **Enable custom SMTP** seçeneğini açıp bu bilgileri girin ve kaydedin.
+4. Canlı sitede test hesabı oluşturup doğrulama e-postasını alın; bağlantının siteye geri döndüğünü doğrulayın. SMTP parolasını GitHub'a, bu depoya veya istemci dosyalarına koymayın.
+
+Supabase'in yerleşik paylaşımlı SMTP hizmeti üretim için değildir: yalnızca proje ekibindeki önceden yetkilendirilmiş adreslere gönderim yapar, gönderim sayısı sınırlıdır ve SLA sunulmaz. E-posta doğrulamasını kapatmak yerine özel SMTP kurun. Kaynak: [Supabase custom SMTP rehberi](https://supabase.com/docs/guides/auth/auth-smtp).
 
 Uygulamanın hesap formu Supabase Auth e-posta/şifre kaydını kullanır. SMTP ve doğrulama e-postası tamamlanmadan gerçek müşteri kaydı ile e-posta dönüşünü üretim koşulunda test etmeyin.
 
