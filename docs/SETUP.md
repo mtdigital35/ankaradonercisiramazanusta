@@ -29,6 +29,16 @@ Supabase'in yerleşik paylaşımlı SMTP hizmeti üretim için değildir: yalnı
 
 Uygulamanın hesap formu Supabase Auth e-posta/şifre kaydını kullanır. Brevo secrets ve Send Email Hook yapılandırılıp başarılı bir test yapılmadan gerçek müşteri kaydını üretimde kullanmayın.
 
+## Hesapsız sipariş ve cihazda hatırlama
+
+Checkout'ta hesap açmak zorunlu değildir. Misafir siparişi oluştururken istemci Supabase Auth `signInAnonymously()` ile bir anonim oturum açar ve aynı JWT üzerinden mevcut `create-order` Edge Function'ına sipariş gönderir. Anonim kullanıcı `authenticated` rolüyle çalıştığı için sipariş sahipliği/RLS ve admin listesi korunur. Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins etkin olmalıdır. Bu proje için ayarı yönetim API/MCP üzerinden doğrudan değiştiremedim; ayar açılmadan misafir siparişi Auth hatası verir.
+
+Müşteri “Bu cihazda bilgilerimi hatırla” kutusunu seçtiğinde ad, telefon, teslimat adresi ve nakit/POS seçimi yalnızca aynı tarayıcıdaki localStorage'da tutulur. Seçim kaldırılıp sipariş gönderilirse kayıtlı değerler temizlenir. Kart numarası veya güvenlik kodu alınmaz ve saklanmaz. Anonim hesap kalıcı müşteri hesabı değildir: tarayıcı verileri/oturumu silinirse veya başka cihaza geçilirse misafir sipariş geçmişine erişilemez. Supabase anonim kullanıcı temizliğini otomatik yapmıyor; kötüye kullanım riski için CAPTCHA/Cloudflare Turnstile ve limitler değerlendirilmelidir. Varsayılan anonim giriş sınırı IP başına saatte 30'dur ([Supabase Anonymous Sign-Ins](https://supabase.com/docs/guides/auth/auth-anonymous)).
+
+## Supabase e-posta sınırı
+
+Supabase'ın varsayılan paylaşımlı SMTP hizmeti proje genelinde saatte **2 e-posta** ile sınırlıdır ve normalde yalnızca kuruluş/proje ekibinde izinli e-posta adreslerine gönderir. Bu nedenle peş peşe üç hesap doğrulama e-postası istemek üçüncü istekte `email rate limit exceeded` / `over_email_send_rate_limit` hatasına yol açabilir. Ayrıca aynı adres için signup doğrulama isteğinde varsayılan 60 saniyelik aralık vardır. Bu projede Brevo `Send Email Hook` henüz etkin değil; yayımlanmış Edge Function tek başına Auth e-postalarını Brevo üzerinden göndermez. E-posta doğrulamasını kapatmak güvenli çözüm değildir. Özel SMTP veya imza doğrulamalı Send Email Hook ayarlanmalı, sonra test edilmelidir ([Supabase Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits), [Supabase test auth flows](https://supabase.com/docs/guides/auth/testing-auth-flows)).
+
 ## 2. İlk yönetici hesabı
 
 1. SMTP ve e-posta teslimi hazır olduktan sonra dükkan sahibi canlı site üzerinden kendi kişisel e-posta adresiyle normal hesap oluşturur ve doğrulama e-postasını tamamlar.
