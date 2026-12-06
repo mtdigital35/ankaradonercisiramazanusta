@@ -6,7 +6,8 @@
 - [x] PayTR henüz etkin değilken online kart tahsilatı yapıldığı izlenimi verme; ödeme yöntemi durumunu açıkça göster ve ödeme entegrasyonunu sunucu tarafında tamamlanacak şekilde hazır bırak.
 
 ## 2. Müşteri hesapları ve sipariş geçmişi
-- [ ] Müşteri hesap oluşturabilsin ve giriş yapabilsin. Frontend ve Supabase Auth bağlantısı hazır; Supabase Dashboard'da Site URL ve redirect allow-list yapılandırıldı. Canlı kayıt/doğrulama testi için müşteri e-postalarının teslimi üzere SMTP kurulmalı.
+- [ ] Müşteri hesap oluşturabilsin ve giriş yapabilsin. Frontend ve Supabase Auth bağlantısı hazır; Supabase Dashboard'da Site URL ve redirect allow-list yapılandırıldı. Türkçe Brevo transactional şablonu hazır ve `send-auth-email` Edge Function yayımlandı; Brevo sender/template/API key ve Auth Hook secret'ı kullanıcı hesabında ayarlanıp canlı kayıt/doğrulama testi yapılmalı.
+- [ ] Supabase Auth doğrulama e-postaları Brevo'da oluşturulan Türkçe şablondan gönderilsin. Yayımlanan hook imzayı doğrular ve token hash üzerinden güvenli doğrulama linki oluşturur; Brevo hesabı, API key, template ID ve Hook secret yapılandırılmalı, API key/Hook secret yalnızca Edge Function secrets'te tutulmalıdır.
 - [ ] Müşteri kendi geçmiş siparişlerini ve her siparişin güncel durumunu görüntüleyebilsin; başka müşterilerin siparişlerine erişemesin. UI ve RLS hazır; Auth ayarları sonrası uçtan uca müşteri hesabıyla doğrulanmalı.
 - [x] Sipariş oluşturma güvenli sunucu fonksiyonundan geçsin; toplam tutar veritabanındaki aktif ürün/gramaj fiyatlarından hesaplansın.
 
