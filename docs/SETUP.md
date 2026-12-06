@@ -19,10 +19,10 @@ Supabase Dashboard → bu proje → **Authentication → URL Configuration** bö
 
 Kalan işlem, Auth e-posta doğrulaması açık kalacak şekilde bir özel SMTP sağlayıcısı bağlayıp doğrulama bağlantısını test etmektir. Bu projede harici SMTP sağlayıcısı henüz kurulmamıştır.
 
-1. Bir e-posta sağlayıcısı seçip gönderen adresini/doğrulanmış alan adını hazırlayın. Resend, Brevo, AWS SES, Postmark veya SendGrid gibi SMTP destekleyen sağlayıcılar kullanılabilir.
-2. Sağlayıcının verdiği SMTP host, port, kullanıcı adı, parola ve gönderen adresi/adını alın. Alan adı için sağlayıcının önerdiği SPF/DKIM kayıtlarını da tamamlayın.
-3. Supabase Dashboard → **Authentication → Emails → SMTP Settings** bölümünde **Enable custom SMTP** seçeneğini açıp bu bilgileri girin ve kaydedin.
-4. Canlı sitede test hesabı oluşturup doğrulama e-postasını alın; bağlantının siteye geri döndüğünü doğrulayın. SMTP parolasını GitHub'a, bu depoya veya istemci dosyalarına koymayın.
+1. Seçilen sağlayıcı **Resend**'dir. Resend'de size ait bir alan adı veya alt alan adı ekleyip doğrulayın; örneğin `auth.sizin-alan-adiniz.com`. Resend yalnızca sahip olduğunuz ve doğruladığınız alan adlarından e-posta gönderir. GitHub Pages'in `github.io` alan adı size ait olmadığından gönderici adresi olarak kullanılamaz. Resend'in verdiği DNS kayıtlarını alan adı sağlayıcınızda yayınlayın; SPF ve DKIM doğrulamasını tamamlayın. Resend, işlem e-postaları için ayrı bir alt alan adı kullanmayı önerir ([alan adı rehberi](https://resend.com/docs/dashboard/domains/introduction)).
+2. Resend'in SMTP değerleri: **Host** `smtp.resend.com`, **Port** `465`, **Username** `resend`, **Password** Resend API anahtarınız. Gönderici e-postası doğrulanmış alan adınızda olmalıdır; örneğin `no-reply@auth.sizin-alan-adiniz.com`. Gönderici adı `Ankara Dönercisi Ramazan Usta` olabilir ([Resend–Supabase SMTP rehberi](https://resend.com/docs/send-with-supabase-smtp)).
+3. Supabase Dashboard → **Authentication → Emails → SMTP Settings** bölümünde **Enable custom SMTP** seçeneğini açın. Gönderici adını/e-postasını ve yukarıdaki SMTP değerlerini girip kaydedin.
+4. Canlı sitede test hesabı oluşturup doğrulama e-postasını alın; bağlantının siteye geri döndüğünü doğrulayın. Resend API anahtarı SMTP parolası sayılır; bu anahtarı sohbete, GitHub'a, bu depoya veya istemci dosyalarına koymayın. Yalnızca Supabase Dashboard'daki SMTP password alanına girin.
 
 Supabase'in yerleşik paylaşımlı SMTP hizmeti üretim için değildir: yalnızca proje ekibindeki önceden yetkilendirilmiş adreslere gönderim yapar, gönderim sayısı sınırlıdır ve SLA sunulmaz. E-posta doğrulamasını kapatmak yerine özel SMTP kurun. Kaynak: [Supabase custom SMTP rehberi](https://supabase.com/docs/guides/auth/auth-smtp).
 
