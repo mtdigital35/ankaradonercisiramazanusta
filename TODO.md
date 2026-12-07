@@ -4,6 +4,7 @@
 - [x] Kullanıcının verdiği menü sitesini temel alarak Ankara Dönercisi Ramazan Usta markalı, mobil öncelikli dijital menüyü oluştur; Tavuk Döner, Et Döner ve İçecekler kategorilerini, ürüne ait açıklama ve gerçek fiyat/gramaj seçeneklerini göster. QR menüden doğrulanamayan alternatif gramajlar satış dışı tutulur; işletme sahibi canlı sipariş öncesi fiyatları son kez kontrol etmelidir.
 - [x] Müşteri ürün ve gramaj seçebilsin, sepete ekleyebilsin, miktarı düzenleyebilsin ve sipariş oluşturma adımına geçebilsin.
 - [x] PayTR henüz etkin değilken online kart tahsilatı yapıldığı izlenimi verme; ödeme yöntemi durumunu açıkça göster ve ödeme entegrasyonunu sunucu tarafında tamamlanacak şekilde hazır bırak.
+- [x] QR menü görsellerindeki ürün ve görsel içine basılmış yazılar tam görünsün; kart, detay penceresi ve üstteki yuvarlak hero alanında kaynak görsel kırpılmasın.
 
 ## 2. Müşteri hesapları ve sipariş geçmişi
 - [ ] Hesap oluşturma ve giriş isteğe bağlı olsun: müşteriler e-posta/şifre hesabı açıp giriş yapabilsin; giriş yapmayan müşteri de ad, telefon, teslimat adresi ve kapıda nakit/kart seçimini girerek sipariş verebilsin; misafir siparişi sipariş detaylarıyla admin paneline düşsün.
@@ -15,6 +16,7 @@
 - [x] Sipariş oluşturma güvenli sunucu fonksiyonundan geçsin; toplam tutar veritabanındaki aktif ürün/gramaj fiyatlarından hesaplansın.
 
 ## 3. İşletme yönetici paneli ve bildirim
+- [ ] Dükkan sahibi gerçek e-posta adresini sağladıktan sonra normal giriş formundaki `bazuka35` adı e-posta hesabına yönlendirilsin; Auth kullanıcısı oluşturulup `profiles.role=admin` olarak yükseltilsin. Geçici parola frontend veya GitHub'a yazılmasın ve ilk kullanımdan sonra değiştirilsin.
 - [x] Dükkan sahibi için ayrı admin rolü ve giriş yapan yöneticiye özel sipariş paneli olsun.
 - [x] Admin yeni siparişleri gerçek zamanlı görebilsin ve yeni sipariş geldiğinde panel içi bildirim/toast alsın. Bu bildirim yönetici paneli açıkken çalışır; kapalıyken SMS/e-posta/push kurulmamıştır.
 - [x] Admin sipariş durumunu güncelleyebilsin; müşteri kendi siparişinde güncel durumu görsün.
